@@ -111,7 +111,7 @@ O escopo `drive.file` só dá acesso aos arquivos que o próprio app cria (um ú
 | App | Single-file HTML/CSS/JS (`index.html`) |
 | Hosting | GitHub Pages |
 | PWA | Service worker (`sw.js`), Web App Manifest |
-| AI | Anthropic Claude API (`claude-opus-4-8`) - raw `fetch` |
+| AI | Anthropic Claude API - raw `fetch`. Modelos em `MODEL_ANALISE` / `MODEL_FOTO` (padrão `claude-opus-4-8`), trocáveis em Ajustes → Análise com IA |
 | Storage | `localStorage` + `IndexedDB` (photos) |
 | Build | GitHub Actions (deploy do GitHub Pages) |
 

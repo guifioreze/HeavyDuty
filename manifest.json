@@ -1,7 +1,8 @@
 {
   "name": "Heavy Duty",
   "short_name": "Heavy Duty",
-  "description": "Mike Mentzer Heavy Duty workout tracker",
+  "description": "Registro de treinos Heavy Duty de Mike Mentzer",
+  "lang": "pt-BR",
   "start_url": "/HeavyDuty/",
   "scope": "/HeavyDuty/",
   "display": "standalone",
