@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest version deployed at [zeroaid.github.io/HeavyDuty](https://zeroaid.github.io/HeavyDuty/) is actively maintained.
+Only the latest version deployed at [guifioreze.github.io/HeavyDuty](https://guifioreze.github.io/HeavyDuty/) is actively maintained.
 
 ## Data handling
 
@@ -14,7 +14,7 @@ Only the latest version deployed at [zeroaid.github.io/HeavyDuty](https://zeroai
 
 If you discover a security vulnerability, please **do not** open a public GitHub issue.
 
-Instead, report it privately via [GitHub's private vulnerability reporting](https://github.com/zeroaid/HeavyDuty/security/advisories/new).
+Instead, report it privately via [GitHub's private vulnerability reporting](https://github.com/guifioreze/HeavyDuty/security/advisories/new).
 
 Include:
 - A description of the vulnerability

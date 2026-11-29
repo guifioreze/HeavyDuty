@@ -7,7 +7,7 @@ Thanks for your interest. This is a small, focused project — contributions tha
 No build step required. Clone the repo and open `index.html` directly in a browser, or serve it locally:
 
 ```bash
-git clone https://github.com/zeroaid/HeavyDuty.git
+git clone https://github.com/guifioreze/HeavyDuty.git
 cd HeavyDuty
 npx serve .   # or any static file server
 ```
@@ -20,11 +20,9 @@ sw.js                   # Service worker (offline caching)
 manifest.json           # PWA manifest
 icon-192.png            # App icon
 icon-512.png            # App icon (large)
-icon-512-maskable.png   # Maskable icon for Android
+icon-512-maskable.png   # Maskable icon
 heavy-duty-logo.png     # Logo shown on home screen
-twa-app/                # Android TWA source (Gradle project)
-.github/workflows/      # GitHub Actions — TWA build & release
-.well-known/            # Digital Asset Links (served via GitHub Pages)
+.github/workflows/      # GitHub Actions — GitHub Pages deploy
 ```
 
 ## Making changes
@@ -37,9 +35,6 @@ Design tokens live in `:root` near the top of `<style>`. Match the existing aest
 
 ### Service worker
 If you change any file listed in `STATIC` inside `sw.js`, bump the cache version string (e.g. `heavy-duty-v13` → `heavy-duty-v14`) so existing installs pick up the update.
-
-### TWA
-The Android app lives in `twa-app/`. Changes there trigger the GitHub Actions build automatically on push to `main`. To cut a release (creates a GitHub Release with the APK), trigger the workflow manually from the Actions tab.
 
 ## Pull request guidelines
 
