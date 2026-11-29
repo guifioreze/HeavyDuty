@@ -73,6 +73,24 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 1. Get an API key at [console.anthropic.com](https://console.anthropic.com/)
 2. Open the app → Insights tab → paste your key
 
+> Use uma chave exclusiva para este app e defina um limite de gasto para ela no console da Anthropic. A chave fica no `localStorage` do navegador.
+
+---
+
+## Backup no Google Drive (opcional)
+
+Nesta cópia o backup no Drive vem **desligado**: a constante `GD_CLIENT_ID`, no topo do `<script>` do `index.html`, está vazia. Assim a opção some da interface e o script `accounts.google.com/gsi/client` nunca é carregado. O backup em JSON (Configurações → Export / Import JSON) funciona sem o Drive.
+
+Para ligar com o seu próprio OAuth Client ID:
+
+1. No [Google Cloud Console](https://console.cloud.google.com/), crie um projeto (ou use um existente).
+2. **APIs e serviços → Biblioteca**: ative a **Google Drive API**.
+3. **APIs e serviços → Tela de consentimento OAuth**: tipo de usuário **Externo**, deixe o app em **modo de teste** e adicione o seu e-mail em **Usuários de teste**. Escopos usados pelo app: `.../auth/drive.file` e `.../auth/userinfo.email`.
+4. **APIs e serviços → Credenciais → Criar credenciais → ID do cliente OAuth**, tipo **Aplicativo da Web**. Em **Origens JavaScript autorizadas**, informe `https://<seu-usuario>.github.io` (sem caminho e sem barra no fim). Não é preciso URI de redirecionamento.
+5. Copie o ID do cliente (`....apps.googleusercontent.com`) e cole em `const GD_CLIENT_ID='';` no `index.html`. Faça commit na branch `custom` e envie: o deploy do Pages republica o app.
+
+O escopo `drive.file` só dá acesso aos arquivos que o próprio app cria (um único `HeavyDuty-backup.json`). Em modo de teste, o Google pede nova autorização a cada 7 dias.
+
 ---
 
 ## Data & privacy
@@ -81,7 +99,7 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 - Photos stored in `IndexedDB`
 - No server, no account, no analytics
 - Export your data any time via Settings → Export JSON Backup
-- Optional Google Drive backup - stores one JSON file in your own Drive account
+- Optional Google Drive backup - stores one JSON file in your own Drive account (desligado por padrão nesta cópia; veja acima)
 - Your Claude API key never leaves your device
 
 ---
