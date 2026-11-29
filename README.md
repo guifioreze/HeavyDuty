@@ -106,6 +106,9 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 
 ## Changelog
 
+### v1.8.6
+- Every exercise entry sent to the AI is now tagged all_time_pb:true when the app's own full-history tracking (the same logic behind the "PBs This Month" counter) has verified it's a genuine all-time best - the AI is told to trust that flag rather than judge PB status itself, in either direction (don't miss a real one, don't invent one that isn't there). This only settles the one narrow, objectively-computable question of "was this a PB" - the AI still reads and reasons over the full raw history itself for everything else (plateaus, trends, warning signs, deliberate quality-focus trade-offs), exactly as before
+
 ### v1.8.5
 - v1.8.4's fix for bodyweight-exercise PBs relied on the AI correctly adding bodyweight to belt weight itself every time, which it still got wrong occasionally (e.g. missed a genuine PB on Dips where bodyweight had ticked up slightly). The app already computes this total correctly for its own "PBs This Month" tracker (`exLoadVal`) - that same pre-calculated total_system_load figure is now handed to the AI directly in its data for every bodyweight exercise, instead of asking it to derive it itself from two separate numbers. Removes the error entirely rather than just reducing how often it happens
 
