@@ -89,7 +89,7 @@ Para ligar com o seu próprio OAuth Client ID:
 4. **APIs e serviços → Credenciais → Criar credenciais → ID do cliente OAuth**, tipo **Aplicativo da Web**. Em **Origens JavaScript autorizadas**, informe `https://<seu-usuario>.github.io` (sem caminho e sem barra no fim). Não é preciso URI de redirecionamento.
 5. Copie o ID do cliente (`....apps.googleusercontent.com`) e cole em `const GD_CLIENT_ID='';` no `index.html`. Faça commit na branch `custom` e envie: o deploy do Pages republica o app.
 
-O escopo `drive.file` só dá acesso aos arquivos que o próprio app cria (um único `HeavyDuty-backup.json`). Em modo de teste, o Google pede nova autorização a cada 7 dias.
+O escopo `drive.file` só dá acesso aos arquivos que o próprio app cria (um único `HeavyDuty-backup.json`). Em modo de teste, só os e-mails cadastrados como testadores conseguem autorizar. O token de acesso dura cerca de 1 hora; quando expira, o app mostra "Reconectar" em Ajustes.
 
 ---
 
@@ -154,13 +154,18 @@ Branches: `main` espelha o original (`zeroaid/HeavyDuty`); `custom` tem as mudan
    git merge --ff-only upstream/main
    git push origin main
    ```
+   O push na `main` dispara o workflow do original, mas o deploy falha de propósito: o ambiente `github-pages` deste fork só aceita a branch `custom`. Um "X" vermelho nessa execução é esperado.
 4. Levar para a `custom`, resolver conflitos, testar localmente e publicar:
    ```powershell
    git switch custom
    git merge main
    git push origin custom
    ```
-   Pontos de conflito prováveis: textos traduzidos no `index.html`, o nome do cache em `sw.js` (troque para um novo valor, por exemplo `heavy-duty-gf-v2`) e o `README.md`. Textos novos do original vão chegar em inglês: traduza-os; nomes de exercícios novos precisam entrar em `EX_PT` (topo do script).
+   O que esperar dos conflitos:
+   - **`index.html`**: o código é minificado em linhas muito longas e a tradução mexeu em mais de 600 pontos. Qualquer mudança do original numa dessas linhas vira conflito da linha inteira. Se forem muitos, é mais seguro partir do `index.html` novo do original e reaplicar as mudanças desta cópia (Drive desligado, escape de HTML, modelos, datas, tradução e `EX_PT`) do que resolver linha a linha.
+   - **Arquivos apagados aqui** (`twa-app/`, `twa-manifest.json`, `.well-known/assetlinks.json`, `twa.yml`, `check-youtube-links.yml`, `.claude/settings.json`): se o original mexer neles, o Git acusa conflito "modificado lá, apagado aqui". Mantenha a remoção (`git rm <arquivo>`). Em especial, não deixe voltar o `.claude/settings.json`: ele tinha um hook que fazia commit e push automáticos na `main`.
+   - **`sw.js`**: troque o nome do cache para um valor novo (por exemplo `heavy-duty-gf-v2`) para os aparelhos baixarem a versão nova.
+   - **Textos novos** do original chegam em inglês: traduza-os. Nomes de exercícios novos precisam entrar em `EX_PT` (topo do script); o nome em inglês continua sendo a chave gravada.
 
 > Não use o botão **Sync fork** do GitHub com a `custom` aberta para merge automático sem revisar: ele pula o passo 2.
 
