@@ -106,6 +106,10 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 
 ## Changelog
 
+### v1.8.4
+- Fixed Active Recovery unit conversion for equipment that mixes unit systems on the same display (e.g. a Life Fitness console reporting distance in miles but pace/speed in km/h) - the app only looked at one field's unit label and applied that single system to both, so an already-correct kph speed reading got wrongly re-converted as if it were mph. Distance and speed are now each converted independently using their own detected unit, and the "Equipment units" override still works for the common case where the AI misreads a single shared unit. Existing sessions already saved with a wrong speed value can be fixed with "Re-analyse"
+- Taught the Insights AI explicitly that for bodyweight exercises (Dips, Pull Ups, Chin Ups) the logged weight is only the added belt load, not total system load - it needs to add the athlete's bodyweight to it before judging progress or PBs. It was previously inferring this correctly most of the time but not always, and would undercount a session's true load when it missed the step
+
 ### v1.8.3
 - Hold a screen wake lock for the duration of any Insights chat question or full report generation, so the screen doesn't auto-lock and the request doesn't get treated as backgrounded while you're just waiting on it - the most common real-world trigger for the connection-drop issue fixed in v1.8.1/v1.8.2. This can't help if you deliberately switch to another app (the lock releases the instant the tab is hidden, by design - the OS intentionally doesn't let web pages override that), but it should cover the far more common case of the phone timing out while sitting idle
 
