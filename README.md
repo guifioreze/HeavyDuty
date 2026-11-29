@@ -123,6 +123,49 @@ O histórico de versões do app original está no [README do upstream](https://g
 
 ---
 
+## Como atualizar
+
+Branches: `main` espelha o original (`zeroaid/HeavyDuty`); `custom` tem as mudanças desta cópia e é a que publica no GitHub Pages. O remote `upstream` aponta para o original e está com push desativado.
+
+1. Buscar as novidades:
+   ```powershell
+   git fetch upstream
+   ```
+2. Revisar o que mudou **antes** de juntar:
+   ```powershell
+   git log --oneline main..upstream/main
+   git diff main upstream/main --stat
+   git diff main upstream/main -- index.html sw.js manifest.json .github/
+   ```
+   Procure em especial:
+   - nova saída de rede: `fetch(`, `XMLHttpRequest`, `sendBeacon`, `WebSocket`, `EventSource`, `<script src`, `<iframe`, `<img` ou `url(` apontando para fora, `importScripts`;
+   - domínio novo além de `api.anthropic.com` e `googleapis.com` / `accounts.google.com`;
+   - mudança no uso de `localStorage` / `IndexedDB` (chaves novas, renomeadas ou apagadas, formato do backup);
+   - workflow novo em `.github/workflows/` (o original publica a partir da `main`; aqui só a `custom` pode publicar);
+   - um novo `GD_CLIENT_ID` (aqui ele fica vazio no topo do script).
+
+   Um atalho para a primeira checagem:
+   ```powershell
+   git diff main upstream/main -- index.html | Select-String -Pattern 'fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|<script|<iframe|https?://|localStorage|indexedDB'
+   ```
+3. Atualizar a `main` (só avança, sem commits seus) e enviar:
+   ```powershell
+   git switch main
+   git merge --ff-only upstream/main
+   git push origin main
+   ```
+4. Levar para a `custom`, resolver conflitos, testar localmente e publicar:
+   ```powershell
+   git switch custom
+   git merge main
+   git push origin custom
+   ```
+   Pontos de conflito prováveis: textos traduzidos no `index.html`, o nome do cache em `sw.js` (troque para um novo valor, por exemplo `heavy-duty-gf-v2`) e o `README.md`. Textos novos do original vão chegar em inglês: traduza-os; nomes de exercícios novos precisam entrar em `EX_PT` (topo do script).
+
+> Não use o botão **Sync fork** do GitHub com a `custom` aberta para merge automático sem revisar: ele pula o passo 2.
+
+---
+
 ## Contributing
 
 Issues and PRs are welcome. A few things to know:
