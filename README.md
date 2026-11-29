@@ -106,6 +106,9 @@ The AI tab uses the [Anthropic Claude API](https://console.anthropic.com/). You 
 
 ## Changelog
 
+### v1.8.5
+- v1.8.4's fix for bodyweight-exercise PBs relied on the AI correctly adding bodyweight to belt weight itself every time, which it still got wrong occasionally (e.g. missed a genuine PB on Dips where bodyweight had ticked up slightly). The app already computes this total correctly for its own "PBs This Month" tracker (`exLoadVal`) - that same pre-calculated total_system_load figure is now handed to the AI directly in its data for every bodyweight exercise, instead of asking it to derive it itself from two separate numbers. Removes the error entirely rather than just reducing how often it happens
+
 ### v1.8.4
 - Fixed Active Recovery unit conversion for equipment that mixes unit systems on the same display (e.g. a Life Fitness console reporting distance in miles but pace/speed in km/h) - the app only looked at one field's unit label and applied that single system to both, so an already-correct kph speed reading got wrongly re-converted as if it were mph. Distance and speed are now each converted independently using their own detected unit, and the "Equipment units" override still works for the common case where the AI misreads a single shared unit. Existing sessions already saved with a wrong speed value can be fixed with "Re-analyse"
 - Taught the Insights AI explicitly that for bodyweight exercises (Dips, Pull Ups, Chin Ups) the logged weight is only the added belt load, not total system load - it needs to add the athlete's bodyweight to it before judging progress or PBs. It was previously inferring this correctly most of the time but not always, and would undercount a session's true load when it missed the step
