@@ -1,4 +1,4 @@
-const CACHE = 'heavy-duty-gf-v2';
+const CACHE = 'heavy-duty-gf-v3';
 const STATIC = [
   '/HeavyDuty/heavy-duty-logo.png',
   '/HeavyDuty/manifest.json',
