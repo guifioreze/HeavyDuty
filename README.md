@@ -45,6 +45,7 @@ This app gives you everything you need to follow the system. Consolidated and Le
 
 ### Data & Backup
 - **JSON backup / restore** - full export including workouts, recovery logs, photos and athlete profile
+- **Backup pelo celular** (nesta cópia) - Ajustes → *Salvar backup no Drive* abre o menu de compartilhar com o arquivo; no Android escolha *Salvar no Drive*. Como o Chrome não compartilha `.json`, o arquivo sai como `.txt` (a importação aceita os dois). Se passar 7 dias com treinos novos sem backup, aparece o aviso *Backup* na tela inicial.
 - **Google Drive auto-backup** - syncs after every save, surfaces a reconnect prompt when the session expires
 - **IndexedDB photo storage** - no localStorage quota limits
 - **Auto migration** - existing photos move from localStorage to IndexedDB on first launch
